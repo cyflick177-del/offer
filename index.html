@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Earn Uganda</title>
+<style>
+body{font-family:Arial;background:#111;color:white;text-align:center;padding:20px}
+.box{background:#222;padding:20px;border-radius:15px;max-width:450px;margin:auto}
+button{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:10px;background:#ffcc00;font-size:16px;font-weight:bold}
+.points{color:#ffcc00;font-size:20px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🧠 Quiz Earn</h1>
+<p class="points">My Points: <span id="points">0</span></p>
+<p>500 points = 500 UGX</p>
+<hr>
+<h3 id="question">Press Start</h3>
+<div id="answers"></div>
+<button onclick="start()" id="startBtn">START GAME</button>
+<button onclick="withdraw()" style="background:#25D366;color:white">WITHDRAW ON WHATSAPP</button>
+</div>
+
+<script>
+let questions=[
+{q:"Capital city of Uganda?",a:["Kampala","Jinja","Mbarara","Gulu"],c:0},
+{q:"2 + 3 x 2 = ?",a:["10","8","7","6"],c:1},
+{q:"Which lake is in Uganda?",a:["Lake Chad","Lake Victoria","Red Sea","Lake Turkana"],c:1},
+{q:"How many days in a leap year?",a:["365","364","366","360"],c:2},
+{q:"MTN MoMo code is?",a:["*185#","*165#","*100#","*256#"],c:1},
+{q:"First President of Uganda?",a:["Museveni","Obote","Idi Amin","Kabaka Mutesa"],c:3},
+{q:"What color do you get mixing blue + yellow?",a:["Purple","Green","Orange","Brown"],c:1},
+{q:"How many players in football team on pitch?",a:["9","10","11","12"],c:2},
+{q:"Water chemical formula?",a:["CO2","O2","H2O","NaCl"],c:2},
+{q:"Largest planet?",a:["Earth","Mars","Jupiter","Saturn"],c:2}
+];
+let i=0, score=0;
+let points=parseInt(localStorage.getItem("points")||0);
+document.getElementById("points").innerText=points;
+
+function start(){ i=0; score=0; document.getElementById("startBtn").style.display="none"; show(); }
+function show(){
+ if(i>=questions.length){
+   points+=score; localStorage.setItem("points",points);
+   document.getElementById("points").innerText=points;
+   document.getElementById("question").innerText="Finished! You earned "+score+" points";
+   document.getElementById("answers").innerHTML="";
+   document.getElementById("startBtn").style.display="block";
+   document.getElementById("startBtn").innerText="PLAY AGAIN";
+   return;
+ }
+ let item=questions[i];
+ document.getElementById("question").innerText=(i+1)+". "+item.q;
+ let html="";
+ item.a.forEach((ans,index)=>{ html+=`<button onclick="check(${index})">${ans}</button>`; });
+ document.getElementById("answers").innerHTML=html;
+}
+function check(index){
+ if(index===questions[i].c){ score+=100; alert("Correct! +100"); }
+ else{ alert("Wrong!"); }
+ i++; show();
+}
+function withdraw(){
+ if(points<500){ alert("You need 500 points. You have "+points); return; }
+ // CHANGE this number to your WhatsApp number
+ let myNumber="256793376599";
+ let msg="Hello, I have "+points+" points on Quiz Earn. I want to withdraw. My MoMo number is: ";
+ window.open("https://wa.me/"+myNumber+"?text="+encodeURIComponent(msg));
+}
+</script>
+</body>
+</html>
